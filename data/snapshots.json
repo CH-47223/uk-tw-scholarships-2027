@@ -1,1 +1,190 @@
-{}
+{
+  "ucl-global-masters": {
+    "status": 200,
+    "hash": "6281a80830939566a8a6ebdc2e49287e1a54dcbb1b469c1c4b03907fe853cecb",
+    "signals": {
+      "years": [
+        "2026",
+        "2027"
+      ],
+      "money": [
+        "£15,000"
+      ],
+      "dates": [
+        "22 May 2027",
+        "26 March 2026",
+        "6 May 2027"
+      ],
+      "closed": false
+    },
+    "length": 3120,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "ucl-som-finance": {
+    "status": 200,
+    "hash": "74a8e522cf92e28f0f94c83ce503dac21276a1fbf82ad4e708f2a4b1c68d3048",
+    "signals": {
+      "years": [
+        "2026",
+        "2027"
+      ],
+      "money": [
+        "£20,000",
+        "£21,300",
+        "£22,780"
+      ],
+      "dates": [],
+      "closed": false
+    },
+    "length": 9386,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "manchester-gfs": {
+    "status": 200,
+    "hash": "8202d616b45b701267aca402b1318db4ae793087232c281672b10e8e06207419",
+    "signals": {
+      "years": [
+        "2026",
+        "2027"
+      ],
+      "money": [
+        "£12,000"
+      ],
+      "dates": [
+        "1 June 2027",
+        "4 May 2027"
+      ],
+      "closed": false
+    },
+    "length": 16924,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "kcl-kbs": {
+    "status": 200,
+    "hash": "0a8b3b7927085a40c73fdc1d530bc8044952c5e7794886f3f7ad28f9dc695b5c",
+    "signals": {
+      "years": [],
+      "money": [],
+      "dates": [],
+      "closed": false
+    },
+    "length": 78,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "wbs-msc": {
+    "status": 200,
+    "hash": "75280539a7437ef2868339f85efb1a2740534cac035f99ba7d53a3e8204cf8ba",
+    "signals": {
+      "years": [],
+      "money": [
+        "£20,000",
+        "£5,000"
+      ],
+      "dates": [],
+      "closed": false
+    },
+    "length": 5327,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "bristol-think-big": {
+    "status": 200,
+    "hash": "c4bf4196049337453f77118bd2f88a6c5a98a5ba0e3a1f7ebea8649c1de2ec7d",
+    "signals": {
+      "years": [
+        "2027"
+      ],
+      "money": [],
+      "dates": [
+        "19 March 2027"
+      ],
+      "closed": false
+    },
+    "length": 1945,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "chevening": {
+    "status": 0,
+    "hash": null,
+    "signals": null,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "delta-chevening": {
+    "status": 200,
+    "hash": "29a4329fc14992c502b922b43d8ec0ff5acb5845675813b0022a13e771190a38",
+    "signals": {
+      "years": [
+        "2026",
+        "2027"
+      ],
+      "money": [],
+      "dates": [],
+      "closed": false
+    },
+    "length": 165,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "moe-scholarship": {
+    "status": 200,
+    "hash": "8e870586a59f06163ad4ababe39c8f7dde813e0e458669ee9a4ded823f1a1eeb",
+    "signals": {
+      "years": [
+        "2026"
+      ],
+      "money": [],
+      "dates": [],
+      "closed": false
+    },
+    "length": 1834,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "moe-public-exam": {
+    "status": 200,
+    "hash": "3163b1b318ade8cfbcf9780bf0f02d401f1014de904f2fd8085c6ffb3f0fd074",
+    "signals": {
+      "years": [
+        "2026"
+      ],
+      "money": [],
+      "dates": [],
+      "closed": false
+    },
+    "length": 2005,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "meanwell": {
+    "status": 200,
+    "hash": "0095557028c18c6ef90491c19547583379641e8743bed83ff05db1dc6df21a2b",
+    "signals": {
+      "years": [],
+      "money": [],
+      "dates": [],
+      "closed": false
+    },
+    "length": 890,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "rotary-global-grant": {
+    "status": 429,
+    "hash": null,
+    "signals": null,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "moe-loan": {
+    "status": 200,
+    "hash": "5046d500d510bbcff44db787b1041aac4acbe639b5aa9538daf67e8512d7fbbe",
+    "signals": {
+      "years": [],
+      "money": [],
+      "dates": [],
+      "closed": false
+    },
+    "length": 20,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  },
+  "taipei-loan": {
+    "status": 404,
+    "hash": null,
+    "signals": null,
+    "checkedAt": "2026-12-20T17:23:53+08:00"
+  }
+}
