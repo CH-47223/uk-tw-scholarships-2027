@@ -56,7 +56,7 @@
       <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="ledger" class="ledger" aria-label="獎學金清單"></section>
+    <section id="ledger" class="ledger" aria-label="符合目前申請狀態的獎學金清單"></section>
 
     <section class="notes" id="ineligible" aria-labelledby="inel-title" hidden>
       <h2 id="inel-title">已查證但台灣暫不適用或常見誤解</h2>
@@ -67,6 +67,12 @@
       <h2 id="log-title">更新紀錄</h2>
       <p class="section-note">每次自動巡檢都會留下一筆，可以回頭查哪天改了什麼。</p>
       <ol id="log-list" class="log-list"></ol>
+    </section>
+
+    <section class="mismatch-section" id="mismatch-section" aria-labelledby="mismatch-title" hidden>
+      <h2 id="mismatch-title">不符合目前申請狀態（留存備查）</h2>
+      <p class="section-note">以下項目因 2027/28 梯次已截止，或一般英國商管財金碩士不符資格，已特別標記並移至頁面最下方。若符合特殊身分或規劃下一年度申請，仍可展開查閱。</p>
+      <div id="mismatch-ledger" class="ledger"></div>
     </section>
   </main>
 

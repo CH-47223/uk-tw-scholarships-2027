@@ -94,6 +94,8 @@
 
     $('ledger').addEventListener('click', onLedgerClick);
     $('ledger').addEventListener('change', onLedgerChange);
+    $('mismatch-ledger').addEventListener('click', onLedgerClick);
+    $('mismatch-ledger').addEventListener('change', onLedgerChange);
 
     renderIneligible();
     renderLog();
@@ -119,14 +121,24 @@
     return true;
   }
 
+  function isMismatch(s) { return s.matchesCurrentStatus === false; }
   function render() {
-    var list = DATA.scholarships.filter(matches);
-    $('result-count').textContent = '符合條件 ' + list.length + ' 項（共 ' + DATA.scholarships.length + ' 項）';
-    if (!list.length) {
-      $('ledger').innerHTML = '<p class="empty">沒有符合條件的項目，試著放寬篩選。</p>';
-      return;
+    var all = DATA.scholarships.filter(matches);
+    var active = all.filter(function (s) { return !isMismatch(s); });
+    var mismatch = all.filter(isMismatch);
+    $('result-count').textContent = '符合目前狀態 ' + active.length + ' 項' + (mismatch.length ? '，另列不符合目前申請狀態 ' + mismatch.length + ' 項於頁面最下方' : '') + '（共 ' + DATA.scholarships.length + ' 項）';
+    if (!active.length) {
+      $('ledger').innerHTML = '<p class="empty">' + (mismatch.length ? '此篩選條件下沒有符合目前申請狀態的項目；下方另列 ' + mismatch.length + ' 項不符合目前狀態的項目。' : '沒有符合條件的項目，試著放寬篩選。') + '</p>';
+    } else {
+      $('ledger').innerHTML = active.map(card).join('');
     }
-    $('ledger').innerHTML = list.map(card).join('');
+    if (mismatch.length) {
+      $('mismatch-section').hidden = false;
+      $('mismatch-ledger').innerHTML = mismatch.map(card).join('');
+    } else {
+      $('mismatch-section').hidden = true;
+      $('mismatch-ledger').innerHTML = '';
+    }
   }
 
   function programTags(s) {
@@ -161,13 +173,16 @@
     var links = (s.officialLinks || []);
     var primary = links[0];
     var t = s.timeline || {};
-    var lb = '<span class="badge ' + (s.status === 'closed' ? 'closed' : 'open') + '">' + STATUS_TEXT[s.status] + '</span>' +
+    var mm = isMismatch(s);
+    var lb = (mm ? '<span class="badge mismatch">不符合目前申請狀態</span>' : '') +
+      '<span class="badge ' + (s.status === 'closed' ? 'closed' : 'open') + '">' + STATUS_TEXT[s.status] + '</span>' +
       '<span class="badge ' + (lvl === 'eligible' ? 'open' : 'cond') + '">' + (lvl === 'eligible' ? '台灣一般碩士適用' : '有條件或限定身分') + '</span>' +
       '<span class="badge">' + esc(MODE_TEXT[s.applicationMode] || '') + '</span>';
     if (s.isRecentlyUpdated) lb = '<span class="badge new">最新更新 ' + esc((s.lastChangedAt || '').slice(0, 10)) + '</span>' + lb;
-    return '<article class="card" id="s-' + esc(s.id) + '">' +
+    return '<article class="card' + (mm ? ' mismatch' : '') + '" id="s-' + esc(s.id) + '">' +
       '<div class="card-head"><div class="card-title-row"><h3>' + esc(s.nameZh) + '</h3><span class="en">' + esc(s.nameEn) + '</span></div>' +
       '<p class="provider">' + esc(s.provider) + '</p><div class="badges">' + lb + programTags(s) + '</div></div>' +
+      (mm && s.mismatchReason ? '<p class="mismatch-banner"><strong>不符原因：</strong>' + esc(s.mismatchReason) + '</p>' : '') +
       '<dl class="facts">' +
       '<div><dt>金額</dt><dd>' + esc(s.amountDisplay) + '</dd></div>' +
       '<div><dt>開放申請</dt><dd>' + esc(fmtDate(t.openDate)) + '</dd></div>' +
@@ -246,9 +261,11 @@
   }
 
   function renderRunway() {
-    var items = DATA.scholarships.filter(function (s) { return s.timeline && s.timeline.deadlineDate; })
+    var active = DATA.scholarships.filter(function (s) { return !isMismatch(s); });
+    var mismatch = DATA.scholarships.filter(isMismatch);
+    var items = active.filter(function (s) { return s.timeline && s.timeline.deadlineDate; })
       .sort(function (a, b) { return a.timeline.deadlineDate < b.timeline.deadlineDate ? -1 : 1; });
-    var rolling = DATA.scholarships.filter(function (s) { return !(s.timeline && s.timeline.deadlineDate); });
+    var rolling = active.filter(function (s) { return !(s.timeline && s.timeline.deadlineDate); });
     var html = items.map(function (s) {
       var left = daysUntil(s.timeline.deadlineDate);
       var cls = left !== null && left < 0 ? 'passed' : (left !== null && left <= 30 ? 'urgent' : '');
@@ -257,6 +274,10 @@
     }).join('');
     html += rolling.map(function (s) {
       return '<li><button type="button" data-jump="' + esc(s.id) + '"><span class="rw-date">無固定截止</span><span class="rw-name">' + esc(s.nameZh) + '</span><span class="rw-left">' + esc((s.timeline && s.timeline.deadlineNote) || '依官方公告') + '</span></button></li>';
+    }).join('');
+    html += mismatch.map(function (s) {
+      var d = (s.timeline && s.timeline.deadlineDate) ? s.timeline.deadlineDate : '不適用';
+      return '<li class="passed mismatch"><button type="button" data-jump="' + esc(s.id) + '"><span class="rw-date">' + esc(d) + '</span><span class="rw-name">' + esc(s.nameZh) + '</span><span class="rw-left">不符合目前狀態</span></button></li>';
     }).join('');
     $('runway-list').innerHTML = html;
     $('runway-list').addEventListener('click', function (e) {
