@@ -18,7 +18,7 @@
       "closed": false
     },
     "length": 3120,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "ucl-som-finance": {
     "status": 200,
@@ -37,7 +37,7 @@
       "closed": false
     },
     "length": 9617,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "manchester-gfs": {
     "status": 200,
@@ -57,7 +57,7 @@
       "closed": false
     },
     "length": 16929,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "kcl-kbs": {
     "status": 200,
@@ -69,7 +69,7 @@
       "closed": false
     },
     "length": 78,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "wbs-msc": {
     "status": 200,
@@ -84,7 +84,7 @@
       "closed": false
     },
     "length": 5327,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "bristol-think-big": {
     "status": 200,
@@ -100,17 +100,17 @@
       "closed": false
     },
     "length": 1945,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "chevening": {
     "status": 0,
     "hash": null,
     "signals": null,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "delta-chevening": {
     "status": 200,
-    "hash": "46efefa621a11c39340aff584e7b9d032f20f6e95429b5954b17813a09c960cc",
+    "hash": "cd5de642aaa2f4610b7c9e8e0a2c89eafb9985fd6211664b53613ef91388a48c",
     "signals": {
       "years": [
         "2026",
@@ -121,7 +121,7 @@
       "closed": false
     },
     "length": 165,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "moe-scholarship": {
     "status": 200,
@@ -135,7 +135,7 @@
       "closed": false
     },
     "length": 433,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "moe-public-exam": {
     "status": 200,
@@ -149,10 +149,10 @@
       "closed": false
     },
     "length": 2005,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "meanwell": {
-    "status": 200,
+    "status": 500,
     "hash": "0095557028c18c6ef90491c19547583379641e8743bed83ff05db1dc6df21a2b",
     "signals": {
       "years": [],
@@ -160,14 +160,13 @@
       "dates": [],
       "closed": false
     },
-    "length": 890,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "rotary-global-grant": {
     "status": 429,
     "hash": null,
     "signals": null,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "moe-loan": {
     "status": 200,
@@ -179,12 +178,12 @@
       "closed": false
     },
     "length": 20,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   },
   "taipei-loan": {
     "status": 404,
     "hash": null,
     "signals": null,
-    "checkedAt": "2026-12-24T17:39:37+08:00"
+    "checkedAt": "2026-12-26T17:15:37+08:00"
   }
 }
